@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Concreto Armado (ABNT NBR 6118)</title>
+  <!-- Carregamento do Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1e3a5f',
+              900: '#0f294a',
+              950: '#091b33',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Cabeçalho Técnico -->
+  <header class="bg-navy-900 text-white shadow-md border-b border-navy-800">
+    <div class="max-w-4xl mx-auto px-4 py-5 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-600/20 border border-blue-400/30 p-2.5 rounded-xl shrink-0">
+          <!-- Ícone de Engenharia / Estruturas -->
+          <svg class="w-7 h-7 text-blue-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 block">Engenharia Estrutural • Aço CA-50</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Calculadora Concreto Armado (ABNT NBR 6118)</h1>
+        </div>
+      </div>
+
+      <!-- Botão de Demonstração Rápida -->
+      <button
+        type="button"
+        id="btn-exemplo"
+        class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-blue-100 border border-white/15 transition cursor-pointer"
+        title="Preenche: Viga/Pilar, CAA 2, As = 5,5 cm², Bitola 12.5 mm"
+      >
+        <svg class="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        Preencher Exemplo de Teste
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:px-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Coluna Esquerda: Formulário de Parâmetros (7 colunas no desktop) -->
+      <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="border-b border-slate-100 pb-4 mb-5">
+          <h2 class="text-base font-bold text-slate-900">Parâmetros de Projeto</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Preencha os dados conforme o pré-dimensionamento estrutural.</p>
+        </div>
+
+        <form id="form-calculo" novalidate class="space-y-5">
+
+          <!-- 1. Elemento Estrutural -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">
+              1. Elemento Estrutural
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="elemento" value="1" class="peer sr-only" checked />
+                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/50 peer-checked:border-navy-800 peer-checked:bg-blue-50/60 transition flex items-center gap-3">
+                  <div class="w-4 h-4 rounded-full border-2 border-slate-400 peer-checked:border-navy-800 flex items-center justify-center shrink-0">
+                    <div class="w-2 h-2 rounded-full bg-navy-800 hidden"></div>
+                  </div>
+                  <div>
+                    <span class="block text-sm font-bold text-slate-800">1 - Laje</span>
+                    <span class="block text-xs text-slate-500">Elemento laminar</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="elemento" value="2" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/50 peer-checked:border-navy-800 peer-checked:bg-blue-50/60 transition flex items-center gap-3">
+                  <div class="w-4 h-4 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0">
+                    <div class="w-2 h-2 rounded-full bg-navy-800 hidden"></div>
+                  </div>
+                  <div>
+                    <span class="block text-sm font-bold text-slate-800">2 - Viga / Pilar</span>
+                    <span class="block text-xs text-slate-500">Elemento linear</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. Classe de Agressividade Ambiental (CAA) -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">
+              2. Classe de Agressividade Ambiental (CAA)
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="caa" value="1" class="peer sr-only" checked />
+                <div class="p-3 rounded-xl border-2 border-slate-200 text-center peer-checked:border-navy-800 peer-checked:bg-blue-50/60 transition">
+                  <span class="block text-sm font-bold text-slate-900">CAA 1</span>
+                  <span class="block text-xs text-slate-500">Fraca</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="caa" value="2" class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-slate-200 text-center peer-checked:border-navy-800 peer-checked:bg-blue-50/60 transition">
+                  <span class="block text-sm font-bold text-slate-900">CAA 2</span>
+                  <span class="block text-xs text-slate-500">Moderada</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="caa" value="3" class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-slate-200 text-center peer-checked:border-navy-800 peer-checked:bg-blue-50/60 transition">
+                  <span class="block text-sm font-bold text-slate-900">CAA 3</span>
+                  <span class="block text-xs text-slate-500">Forte</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="caa" value="4" class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-slate-200 text-center peer-checked:border-navy-800 peer-checked:bg-blue-50/60 transition">
+                  <span class="block text-sm font-bold text-slate-900">CAA 4</span>
+                  <span class="block text-xs text-slate-500">Muito Forte</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. Área de Aço Necessária (As) -->
+          <div>
+            <label for="input-as" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              3. Área de aço necessária A<sub>s</sub> (cm²)
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="input-as"
+                inputmode="decimal"
+                placeholder="Ex: 5,5 ou 5.5"
+                class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-14 text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition"
+              />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 select-none">cm²</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Aceita vírgula ou ponto como separador decimal.</p>
+          </div>
+
+          <!-- 4. Bitola Comercial CA-50 -->
+          <div>
+            <label for="select-bitola" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              4. Bitola comercial CA-50 (mm)
+            </label>
+            <select
+              id="select-bitola"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition cursor-pointer"
+            >
+              <option value="6.3">Ø 6.3 mm — Área unitária: 0,3125 cm²</option>
+              <option value="8.0">Ø 8.0 mm — Área unitária: 0,5000 cm²</option>
+              <option value="10.0">Ø 10.0 mm — Área unitária: 0,7850 cm²</option>
+              <option value="12.5" selected>Ø 12.5 mm — Área unitária: 1,2270 cm²</option>
+              <option value="16.0">Ø 16.0 mm — Área unitária: 2,0110 cm²</option>
+              <option value="20.0">Ø 20.0 mm — Área unitária: 3,1420 cm²</option>
+              <option value="25.0">Ø 25.0 mm — Área unitária: 4,9090 cm²</option>
+            </select>
+          </div>
+
+          <!-- Botão Principal -->
+          <button
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 active:bg-navy-950 text-white font-bold text-sm tracking-wide shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            Calcular Dimensionamento
+          </button>
+        </form>
+      </section>
+
+      <!-- Coluna Direita: Resultados e Validação Normativa (5 colunas no desktop) -->
+      <section class="lg:col-span-5 space-y-4">
+
+        <!-- Estado Inicial (Antes de calcular) -->
+        <div id="painel-vazio" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-800">Aguardando Cálculo</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+            Informe os dados à esquerda e clique em <strong>Calcular Dimensionamento</strong> para verificar os critérios da ABNT NBR 6118.
+          </p>
+        </div>
+
+        <!-- Alerta de Erro / Não Aceito pela NBR 6118 -->
+        <div id="painel-erro" class="hidden bg-red-50 border-2 border-red-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div class="bg-red-100 text-red-600 p-2 rounded-xl shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div>
+              <h3 id="erro-titulo" class="text-sm font-bold text-red-800">Não Aceito pela Norma</h3>
+              <p id="erro-mensagem" class="text-xs text-red-700 mt-1 leading-relaxed font-medium"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão de Resultados Aprovados -->
+        <div id="painel-resultado" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <!-- Cabeçalho do Resultado -->
+          <div class="bg-navy-900 px-5 py-4 text-white flex items-center justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-blue-300 font-semibold block">Relatório Técnico</span>
+              <h3 id="res-elemento" class="text-base font-bold">Viga / Pilar (CAA 2)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+              NBR 6118
+            </span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- Parâmetros de Durabilidade (Tabelas 7.1 e 7.2) -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+                <span class="block text-[11px] text-slate-500 font-medium">Cobrimento (c<sub>nom</sub>)</span>
+                <span id="res-cnom" class="block text-sm font-extrabold text-slate-900 mt-0.5">30 mm</span>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+                <span class="block text-[11px] text-slate-500 font-medium">f<sub>ck</sub> mínimo</span>
+                <span id="res-fck" class="block text-sm font-extrabold text-slate-900 mt-0.5">25 MPa</span>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+                <span class="block text-[11px] text-slate-500 font-medium">Relação a/c máx</span>
+                <span id="res-ac" class="block text-sm font-extrabold text-slate-900 mt-0.5">0,60</span>
+              </div>
+            </div>
+
+            <!-- Destaque da Armadura Calculada -->
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+              <span class="text-xs font-semibold text-navy-800 uppercase tracking-wide block">Armadura Calculada</span>
+              <div class="mt-1 flex items-baseline justify-between flex-wrap gap-2">
+                <p id="res-armadura" class="text-xl font-extrabold text-navy-900">
+                  5 barras de 12.5 mm
+                </p>
+                <span id="res-asef" class="text-xs font-bold px-2.5 py-1 rounded-md bg-white text-navy-800 border border-blue-200">
+                  A<sub>s,ef</sub> = 6,14 cm²
+                </span>
+              </div>
+            </div>
+
+            <!-- Barra de Aproveitamento -->
+            <div>
+              <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+                <span class="text-slate-600">Aproveitamento do aço (A<sub>s,nec</sub> / A<sub>s,ef</sub>)</span>
+                <span id="res-aproveitamento-texto" class="text-navy-900 font-bold">89.6%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="res-aproveitamento-barra" class="h-full bg-navy-800 rounded-full transition-all duration-300" style="width: 89.6%"></div>
+              </div>
+            </div>
+
+            <!-- Selo de Aprovação Normativa -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <p class="text-xs font-semibold text-emerald-800 leading-relaxed">
+                APROVADO (Atende aos limites de bitola e cobrimento da NBR 6118)
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="max-w-4xl w-full mx-auto px-4 py-4 sm:px-6 text-center text-xs text-slate-400">
+    Baseado nas tabelas e critérios construtivos da ABNT NBR 6118 e ABNT NBR 7480.
+  </footer>
+
+  <!-- Lógica exata replicada do código Python -->
+  <script>
+    // 1. Tabelas da ABNT NBR 6118 e NBR 7480
+    const BITOLAS = {
+      "6.3": 0.3125,
+      "8.0": 0.5000,
+      "10.0": 0.7850,
+      "12.5": 1.2270,
+      "16.0": 2.0110,
+      "20.0": 3.1420,
+      "25.0": 4.9090
+    };
+
+    const COBRIMENTOS = {
+      "1_1": 20, "1_2": 25, "1_3": 35, "1_4": 45,
+      "2_1": 25, "2_2": 30, "2_3": 40, "2_4": 50
+    };
+
+    const DURABILIDADE = {
+      1: { fck_min: 20, ac_max: 0.65 },
+      2: { fck_min: 25, ac_max: 0.60 },
+      3: { fck_min: 30, ac_max: 0.55 },
+      4: { fck_min: 40, ac_max: 0.45 }
+    };
+
+    // Referências aos elementos do DOM
+    const form = document.getElementById("form-calculo");
+    const inputAs = document.getElementById("input-as");
+    const selectBitola = document.getElementById("select-bitola");
+    const btnExemplo = document.getElementById("btn-exemplo");
+
+    const painelVazio = document.getElementById("painel-vazio");
+    const painelErro = document.getElementById("painel-erro");
+    const erroTitulo = document.getElementById("erro-titulo");
+    const erroMensagem = document.getElementById("erro-mensagem");
+    const painelResultado = document.getElementById("painel-resultado");
+
+    // Visual dos radio cards (indicador interno)
+    function atualizarVisualRadios() {
+      document.querySelectorAll('input[name="elemento"]').forEach((radio) => {
+        const dot = radio.parentElement.querySelector(".w-2");
+        if (dot) {
+          dot.classList.toggle("hidden", !radio.checked);
+        }
+      });
+    }
+    document.querySelectorAll('input[name="elemento"]').forEach((r) => {
+      r.addEventListener("change", atualizarVisualRadios);
+    });
+    atualizarVisualRadios();
+
+    // Função para exibir mensagem de erro ou rejeição normativa
+    function mostrarErro(titulo, mensagem) {
+      painelVazio.classList.add("hidden");
+      painelResultado.classList.add("hidden");
+      painelErro.classList.remove("hidden");
+      erroTitulo.textContent = titulo;
+      erroMensagem.textContent = mensagem;
+    }
+
+    // Função principal de cálculo e validação
+    function executarCalculo() {
+      const elem = document.querySelector('input[name="elemento"]:checked').value;
+      const caa = parseInt(document.querySelector('input[name="caa"]:checked').value, 10);
+      const asTexto = inputAs.value.trim().replace(",", ".");
+      const asReq = parseFloat(asTexto);
+      const bitolaStr = selectBitola.value;
+      const bitola = parseFloat(bitolaStr);
+
+      // Validação da Área de Aço As
+      if (!asTexto || isNaN(asReq) || asReq <= 0) {
+        mostrarErro("Entrada Inválida", "Digite um valor numérico maior que zero para a área de aço necessária (As).");
+        inputAs.focus();
+        return;
+      }
+
+      const cNom = COBRIMENTOS[`${elem}_${caa}`];
+
+      // Regra 1: Bitola mínima para Viga/Pilar (NBR 6118, item 18.4.2.2 -> min 10 mm em pilares)
+      if (elem === "2" && bitola < 10.0) {
+        mostrarErro(
+          "Rejeitado pela NBR 6118",
+          `NÃO ACEITO (NBR 6118): Bitola de ${bitola.toFixed(1)} mm é muito fina para armadura longitudinal de Viga/Pilar (mínimo 10.0 mm).`
+        );
+        return;
+      }
+
+      // Regra 2: Bitola máxima usual para Laje (NBR 6118, item 18.3.2.2 -> max h/8)
+      if (elem === "1" && bitola >= 20.0) {
+        mostrarErro(
+          "Rejeitado pela NBR 6118",
+          `NÃO ACEITO (NBR 6118): Bitola de ${bitola.toFixed(1)} mm é excessiva para Lajes (viola o limite construtivo de h/8).`
+        );
+        return;
+      }
+
+      // Regra 3: Diâmetro da barra não pode superar o cobrimento nominal (NBR 6118, item 7.4.7.2)
+      if (bitola > cNom) {
+        mostrarErro(
+          "Rejeitado pela NBR 6118",
+          `NÃO ACEITO (NBR 6118): Bitola (${bitola.toFixed(1)} mm) maior que o cobrimento nominal (${cNom} mm).`
+        );
+        return;
+      }
+
+      // 3. Cálculos (idênticos ao Python)
+      const { fck_min, ac_max } = DURABILIDADE[caa];
+      const areaBarra = BITOLAS[bitolaStr];
+      const qtdBarras = Math.ceil(asReq / areaBarra);
+      const asEfetivo = qtdBarras * areaBarra;
+      const aproveitamento = (asReq / asEfetivo) * 100;
+
+      // 4. Exibição dos Resultados
+      painelVazio.classList.add("hidden");
+      painelErro.classList.add("hidden");
+      painelResultado.classList.remove("hidden");
+
+      const nomeElemento = elem === "1" ? "Laje" : "Viga / Pilar";
+      document.getElementById("res-elemento").textContent = `${nomeElemento} (CAA ${caa})`;
+      document.getElementById("res-cnom").textContent = `${cNom} mm`;
+      document.getElementById("res-fck").textContent = `${fck_min} MPa`;
+      document.getElementById("res-ac").textContent = ac_max.toFixed(2).replace(".", ",");
+
+      const textoBarras = qtdBarras === 1 ? "1 barra" : `${qtdBarras} barras`;
+      document.getElementById("res-armadura").textContent = `${textoBarras} de ${bitola.toFixed(1)} mm`;
+      document.getElementById("res-asef").innerHTML = `A<sub>s,ef</sub> = ${asEfetivo.toFixed(2).replace(".", ",")} cm²`;
+
+      const aprovFormatado = `${aproveitamento.toFixed(1)}%`;
+      document.getElementById("res-aproveitamento-texto").textContent = aprovFormatado;
+      document.getElementById("res-aproveitamento-barra").style.width = `${Math.min(aproveitamento, 100)}%`;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      executarCalculo();
+    });
+
+    // Botão para preencher exemplo de teste e calcular automaticamente
+    btnExemplo.addEventListener("click", () => {
+      document.querySelector('input[name="elemento"][value="2"]').checked = true;
+      atualizarVisualRadios();
+      document.querySelector('input[name="caa"][value="2"]').checked = true;
+      inputAs.value = "5,5";
+      selectBitola.value = "12.5";
+      executarCalculo();
+    });
+  </script>
+</body>
+</html>
